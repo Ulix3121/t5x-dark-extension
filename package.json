@@ -1,0 +1,142 @@
+{
+  "name": "t5x-dark",
+  "displayName": "T5X Dark",
+  "description": "Cyberpunk neon theme with dual cyan/magenta palette, illustrated file icons, and fluid 3D micro-animations. Futuristic · Immersive · Eye-friendly.",
+  "version": "1.0.0",
+  "publisher": "T5X",
+  "author": {
+    "name": "T5X Team"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "cyberpunk",
+    "neon",
+    "icons",
+    "animations",
+    "t5x",
+    "cyan",
+    "magenta",
+    "futuristic",
+    "cursor"
+  ],
+  "galleryBanner": {
+    "color": "#0f1117",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/t5x/t5x-dark-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/t5x/t5x-dark-vscode/issues"
+  },
+  "homepage": "https://github.com/t5x/t5x-dark-vscode#readme",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "themes": [
+      {
+        "label": "T5X Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/t5x-dark-color-theme.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "t5x-icons",
+        "label": "T5X Icons",
+        "path": "./icons/t5x-icon-theme.json"
+      }
+    ],
+    "configuration": {
+      "title": "T5X Dark",
+      "properties": {
+        "t5xDark.animations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable T5X 3D micro-animations and neon effects."
+        },
+        "t5xDark.cursorGlow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable neon cursor glow effect."
+        },
+        "t5xDark.particles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable ambient floating particles."
+        },
+        "t5xDark.scanLine": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable periodic neon scan line effect."
+        },
+        "t5xDark.typingSparkle": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable sparkle particles on typing."
+        },
+        "t5xDark.intensity": {
+          "type": "string",
+          "enum": ["subtle", "normal", "vivid"],
+          "default": "normal",
+          "description": "Animation and glow intensity level.",
+          "enumDescriptions": [
+            "Minimal effects, maximum performance",
+            "Balanced effects (recommended)",
+            "Full neon intensity"
+          ]
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "t5xDark.toggleAnimations",
+        "title": "T5X: Toggle Animations",
+        "category": "T5X Dark"
+      },
+      {
+        "command": "t5xDark.toggleParticles",
+        "title": "T5X: Toggle Particles",
+        "category": "T5X Dark"
+      },
+      {
+        "command": "t5xDark.setIntensity",
+        "title": "T5X: Set Animation Intensity",
+        "category": "T5X Dark"
+      },
+      {
+        "command": "t5xDark.applyAll",
+        "title": "T5X: Apply Full Theme (Theme + Icons)",
+        "category": "T5X Dark"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "t5xDark.toggleAnimations" },
+        { "command": "t5xDark.toggleParticles" },
+        { "command": "t5xDark.setIntensity" },
+        { "command": "t5xDark.applyAll" }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "echo 'T5X Dark ready'",
+    "package": "vsce package",
+    "lint": "echo 'No linting configured'"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.22.0"
+  }
+}

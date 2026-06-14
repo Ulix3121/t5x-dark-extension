@@ -1,0 +1,491 @@
+/* ============================================================
+   T5X DARK — Micro-animations 3D Layer
+   Futuristic · Fluid · Non-intrusive · GPU-accelerated
+   ============================================================ */
+
+/* ── Root tokens ─────────────────────────────────────────── */
+:root {
+  --t5x-cyan:    #00e5ff;
+  --t5x-magenta: #ff00aa;
+  --t5x-purple:  #aa00ff;
+  --t5x-amber:   #ffb300;
+  --t5x-green:   #00ff9d;
+  --t5x-bg:      #0f1117;
+  --t5x-bg2:     #13162a;
+  --t5x-dur-fast:   120ms;
+  --t5x-dur-mid:    280ms;
+  --t5x-dur-slow:   600ms;
+  --t5x-ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --t5x-ease-spring:cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Performance baseline ────────────────────────────────── */
+*,
+*::before,
+*::after {
+  will-change: auto;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   1. TAB BAR — 3D lift on hover / active glow
+   ============================================================ */
+.tab {
+  transition:
+    background var(--t5x-dur-fast) var(--t5x-ease-out),
+    color       var(--t5x-dur-fast) var(--t5x-ease-out),
+    transform   var(--t5x-dur-mid)  var(--t5x-ease-spring),
+    box-shadow  var(--t5x-dur-mid)  var(--t5x-ease-out);
+  transform-origin: bottom center;
+  transform: perspective(400px) translateZ(0) translateY(0);
+}
+
+.tab:hover {
+  transform: perspective(400px) translateZ(4px) translateY(-1px);
+  box-shadow: 0 4px 16px -4px var(--t5x-cyan),
+              0 0 0 1px color-mix(in srgb, var(--t5x-cyan) 20%, transparent);
+}
+
+.tab.active,
+.tab[aria-selected="true"] {
+  transform: perspective(400px) translateZ(6px) translateY(-2px);
+  box-shadow: 0 6px 24px -4px var(--t5x-cyan),
+              0 0 0 1px color-mix(in srgb, var(--t5x-cyan) 35%, transparent),
+              inset 0 -2px 0 var(--t5x-cyan);
+}
+
+/* ============================================================
+   2. SIDEBAR ITEMS — slide-in + depth on hover
+   ============================================================ */
+.explorer-item,
+.list-item,
+[role="treeitem"] {
+  transition:
+    background  var(--t5x-dur-fast) var(--t5x-ease-out),
+    transform   var(--t5x-dur-mid)  var(--t5x-ease-spring),
+    padding-left var(--t5x-dur-mid) var(--t5x-ease-out);
+  transform: perspective(600px) translateZ(0) translateX(0);
+}
+
+.explorer-item:hover,
+.list-item:hover,
+[role="treeitem"]:hover {
+  transform: perspective(600px) translateZ(3px) translateX(2px);
+  background: color-mix(in srgb, var(--t5x-cyan) 6%, transparent);
+}
+
+.explorer-item.selected,
+[role="treeitem"][aria-selected="true"] {
+  transform: perspective(600px) translateZ(5px) translateX(3px);
+  background: color-mix(in srgb, var(--t5x-cyan) 10%, transparent);
+  border-left: 2px solid var(--t5x-cyan);
+  box-shadow: inset 0 0 12px -6px var(--t5x-cyan);
+}
+
+/* ============================================================
+   3. ACTIVITY BAR ICONS — 3D rotate + glow pulse
+   ============================================================ */
+.activity-bar-item,
+[role="tab"].action-item {
+  transition:
+    transform  var(--t5x-dur-mid)  var(--t5x-ease-spring),
+    color      var(--t5x-dur-fast) var(--t5x-ease-out),
+    filter     var(--t5x-dur-mid)  var(--t5x-ease-out);
+  transform: perspective(300px) rotateY(0deg) scale(1);
+}
+
+.activity-bar-item:hover,
+[role="tab"].action-item:hover {
+  transform: perspective(300px) rotateY(-8deg) scale(1.15);
+  filter: drop-shadow(0 0 6px var(--t5x-cyan));
+  color: var(--t5x-cyan);
+}
+
+.activity-bar-item.active,
+[role="tab"].action-item[aria-selected="true"] {
+  transform: perspective(300px) rotateY(-12deg) scale(1.2);
+  filter: drop-shadow(0 0 10px var(--t5x-cyan))
+          drop-shadow(0 0 20px color-mix(in srgb, var(--t5x-cyan) 40%, transparent));
+  animation: t5x-icon-pulse 3s ease-in-out infinite;
+}
+
+@keyframes t5x-icon-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px var(--t5x-cyan)); }
+  50%       { filter: drop-shadow(0 0 16px var(--t5x-cyan))
+                      drop-shadow(0 0 32px color-mix(in srgb, var(--t5x-cyan) 30%, transparent)); }
+}
+
+/* ============================================================
+   4. EDITOR CURSOR — neon blink with glow
+   ============================================================ */
+.cursor {
+  animation: t5x-cursor-blink 1.1s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--t5x-cyan), 0 0 2px var(--t5x-cyan);
+}
+
+@keyframes t5x-cursor-blink {
+  0%, 45%  { opacity: 1; box-shadow: 0 0 8px var(--t5x-cyan), 0 0 2px var(--t5x-cyan); }
+  55%, 100%{ opacity: 0; box-shadow: none; }
+}
+
+/* ============================================================
+   5. SCROLLBAR — animated neon track
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--t5x-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--t5x-cyan) 25%, transparent);
+  border-radius: 3px;
+  transition: background var(--t5x-dur-fast) var(--t5x-ease-out);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--t5x-cyan) 55%, transparent);
+  box-shadow: 0 0 6px var(--t5x-cyan);
+}
+
+/* ============================================================
+   6. BUTTONS — 3D press + ripple
+   ============================================================ */
+button,
+.monaco-button,
+[role="button"] {
+  transition:
+    transform   var(--t5x-dur-fast) var(--t5x-ease-out),
+    box-shadow  var(--t5x-dur-fast) var(--t5x-ease-out),
+    background  var(--t5x-dur-fast) var(--t5x-ease-out);
+  transform: perspective(200px) translateZ(0);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover,
+.monaco-button:hover {
+  transform: perspective(200px) translateZ(4px);
+  box-shadow: 0 4px 20px -4px var(--t5x-cyan),
+              0 0 0 1px color-mix(in srgb, var(--t5x-cyan) 30%, transparent);
+}
+
+button:active,
+.monaco-button:active {
+  transform: perspective(200px) translateZ(-2px) scale(0.97);
+  box-shadow: 0 1px 6px -2px var(--t5x-cyan);
+}
+
+/* Ripple effect */
+button::after,
+.monaco-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+    color-mix(in srgb, var(--t5x-cyan) 30%, transparent) 0%,
+    transparent 70%);
+  opacity: 0;
+  transition: opacity var(--t5x-dur-slow) var(--t5x-ease-out);
+  pointer-events: none;
+}
+
+button:active::after,
+.monaco-button:active::after {
+  opacity: 1;
+  transition: opacity 0ms;
+}
+
+/* ============================================================
+   7. NOTIFICATIONS — slide-in 3D from right
+   ============================================================ */
+.notification-toast,
+.notifications-toasts .notification-toast {
+  animation: t5x-toast-in var(--t5x-dur-slow) var(--t5x-ease-spring) both;
+  transform-origin: right center;
+}
+
+@keyframes t5x-toast-in {
+  from {
+    opacity: 0;
+    transform: perspective(600px) translateX(40px) rotateY(8deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+/* ============================================================
+   8. PANEL / TERMINAL — fade-up entrance
+   ============================================================ */
+.panel,
+.terminal-wrapper {
+  animation: t5x-panel-in var(--t5x-dur-slow) var(--t5x-ease-out) both;
+}
+
+@keyframes t5x-panel-in {
+  from {
+    opacity: 0;
+    transform: perspective(800px) translateY(12px) rotateX(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(800px) translateY(0) rotateX(0deg);
+  }
+}
+
+/* ============================================================
+   9. EDITOR GROUPS — smooth open transition
+   ============================================================ */
+.editor-group-container {
+  animation: t5x-editor-in var(--t5x-dur-slow) var(--t5x-ease-out) both;
+}
+
+@keyframes t5x-editor-in {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) scale(0.98) translateZ(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) scale(1) translateZ(0);
+  }
+}
+
+/* ============================================================
+   10. SUGGEST WIDGET — 3D drop-in
+   ============================================================ */
+.suggest-widget,
+.parameter-hints-widget,
+.monaco-hover {
+  animation: t5x-widget-in var(--t5x-dur-mid) var(--t5x-ease-spring) both;
+  transform-origin: top center;
+  border: 1px solid color-mix(in srgb, var(--t5x-cyan) 30%, transparent) !important;
+  box-shadow: 0 8px 32px -8px color-mix(in srgb, var(--t5x-cyan) 20%, transparent),
+              0 0 0 1px color-mix(in srgb, var(--t5x-cyan) 10%, transparent) !important;
+}
+
+@keyframes t5x-widget-in {
+  from {
+    opacity: 0;
+    transform: perspective(400px) translateY(-8px) rotateX(-4deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(400px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+/* ============================================================
+   11. STATUS BAR — scanning neon line
+   ============================================================ */
+.statusbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--t5x-cyan),
+    var(--t5x-magenta),
+    transparent);
+  animation: t5x-scan 4s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes t5x-scan {
+  0%   { left: -60%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ============================================================
+   12. BREADCRUMB — fade-slide entrance
+   ============================================================ */
+.breadcrumb-item {
+  animation: t5x-breadcrumb-in var(--t5x-dur-mid) var(--t5x-ease-spring) both;
+}
+
+.breadcrumb-item:nth-child(1) { animation-delay: 0ms; }
+.breadcrumb-item:nth-child(2) { animation-delay: 40ms; }
+.breadcrumb-item:nth-child(3) { animation-delay: 80ms; }
+.breadcrumb-item:nth-child(4) { animation-delay: 120ms; }
+.breadcrumb-item:nth-child(5) { animation-delay: 160ms; }
+
+@keyframes t5x-breadcrumb-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px) translateZ(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateZ(0);
+  }
+}
+
+/* ============================================================
+   13. MINIMAP — subtle parallax glow
+   ============================================================ */
+.minimap {
+  transition: opacity var(--t5x-dur-mid) var(--t5x-ease-out);
+  border-left: 1px solid color-mix(in srgb, var(--t5x-cyan) 10%, transparent);
+}
+
+.minimap:hover {
+  opacity: 1 !important;
+  border-left-color: color-mix(in srgb, var(--t5x-cyan) 30%, transparent);
+}
+
+/* ============================================================
+   14. INDENT GUIDES — animated depth lines
+   ============================================================ */
+.lines-content .core-guide-indent {
+  transition: opacity var(--t5x-dur-fast) var(--t5x-ease-out);
+}
+
+.lines-content .core-guide-indent.active {
+  animation: t5x-guide-pulse 2s ease-in-out infinite;
+}
+
+@keyframes t5x-guide-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.9; }
+}
+
+/* ============================================================
+   15. FIND WIDGET — 3D slide-down
+   ============================================================ */
+.find-widget {
+  animation: t5x-find-in var(--t5x-dur-mid) var(--t5x-ease-spring) both;
+  transform-origin: top right;
+  border: 1px solid color-mix(in srgb, var(--t5x-cyan) 25%, transparent) !important;
+  box-shadow: 0 8px 24px -4px color-mix(in srgb, var(--t5x-cyan) 15%, transparent) !important;
+}
+
+@keyframes t5x-find-in {
+  from {
+    opacity: 0;
+    transform: perspective(400px) translateY(-12px) rotateX(-6deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(400px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+/* ============================================================
+   16. CONTEXT MENU — 3D scale-in
+   ============================================================ */
+.context-view .monaco-menu {
+  animation: t5x-menu-in var(--t5x-dur-mid) var(--t5x-ease-spring) both;
+  transform-origin: top left;
+  border: 1px solid color-mix(in srgb, var(--t5x-cyan) 20%, transparent) !important;
+  box-shadow: 0 12px 40px -8px rgba(0,0,0,0.6),
+              0 0 0 1px color-mix(in srgb, var(--t5x-cyan) 10%, transparent) !important;
+}
+
+@keyframes t5x-menu-in {
+  from {
+    opacity: 0;
+    transform: perspective(300px) scale(0.94) translateZ(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(300px) scale(1) translateZ(0);
+  }
+}
+
+.monaco-menu .action-item:hover {
+  background: color-mix(in srgb, var(--t5x-cyan) 8%, transparent) !important;
+  transform: translateX(3px);
+  transition: all var(--t5x-dur-fast) var(--t5x-ease-out);
+}
+
+/* ============================================================
+   17. GUTTER DECORATIONS — animated breakpoints
+   ============================================================ */
+.glyph-margin-widgets .codicon-debug-breakpoint {
+  animation: t5x-bp-pulse 2s ease-in-out infinite;
+}
+
+@keyframes t5x-bp-pulse {
+  0%, 100% { filter: drop-shadow(0 0 3px #ff4466); }
+  50%       { filter: drop-shadow(0 0 8px #ff4466) drop-shadow(0 0 16px rgba(255,68,102,0.4)); }
+}
+
+/* ============================================================
+   18. SELECTION HIGHLIGHT — shimmer wave
+   ============================================================ */
+.selected-text {
+  position: relative;
+}
+
+.selected-text::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--t5x-cyan) 15%, transparent) 50%,
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: t5x-shimmer 2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes t5x-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ============================================================
+   19. LOADING / PROGRESS — neon bar
+   ============================================================ */
+.monaco-progress-container .progress-bit {
+  background: linear-gradient(90deg,
+    var(--t5x-cyan),
+    var(--t5x-purple),
+    var(--t5x-magenta)) !important;
+  box-shadow: 0 0 8px var(--t5x-cyan);
+  animation: t5x-progress-glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes t5x-progress-glow {
+  from { box-shadow: 0 0 4px var(--t5x-cyan); }
+  to   { box-shadow: 0 0 12px var(--t5x-cyan), 0 0 24px var(--t5x-purple); }
+}
+
+/* ============================================================
+   20. WELCOME / EMPTY STATE — floating T5X logo pulse
+   ============================================================ */
+.watermark,
+.editor-placeholder {
+  animation: t5x-float 6s ease-in-out infinite;
+}
+
+@keyframes t5x-float {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.06; }
+  50%       { transform: translateY(-8px) scale(1.02); opacity: 0.10; }
+}
+
+/* ============================================================
+   REDUCED MOTION — respect user preference
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <defs>
+    <filter id="g" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="0.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  
+  <rect x="1" y="1" width="14" height="14" rx="2" fill="#ffb300" opacity="0.15" stroke="#ffb300" stroke-width="0.7"/>
+  <text x="8" y="11.5" font-family="monospace" font-size="8" font-weight="bold"
+        text-anchor="middle" fill="#ffb300" filter="url(#g)">JS</text>
+
+</svg>
