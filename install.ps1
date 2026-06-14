@@ -1,6 +1,6 @@
 # T5X Dark Extension Installer for Windows (Cursor / VS Code)
 param(
-    [string]$RepoUrl = "https://github.com/YOUR_GITHUB_USERNAME/t5x-dark-extension.git",
+    [string]$RepoUrl = "https://github.com/Ulix3121/t5x-dark-extension.git",
     [string]$Editor = "cursor" # Use "vscode" for VS Code
 )
 

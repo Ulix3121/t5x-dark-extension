@@ -1,7 +1,7 @@
 #!/bin/bash
 # T5X Dark Extension Installer for macOS / Linux (Cursor / VS Code)
 
-REPO_URL="https://github.com/YOUR_GITHUB_USERNAME/t5x-dark-extension.git"
+REPO_URL="https://github.com/Ulix3121/t5x-dark-extension.git"
 EDITOR="${1:-cursor}" # Default to cursor, allows 'vscode' as argument
 
 PUBLISHER="T5X"

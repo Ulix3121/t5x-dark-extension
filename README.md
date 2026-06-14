@@ -67,12 +67,12 @@ Install directly from the GitHub repository across any platform with a single co
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/t5x-dark-extension/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Ulix3121/t5x-dark-extension/main/install.ps1 | iex
 ```
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/t5x-dark-extension/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Ulix3121/t5x-dark-extension/main/install.sh | bash
 ```
 *(Append ` vscode` to the `bash` command if installing for VS Code instead of Cursor)*
 
@@ -88,7 +88,7 @@ cursor --install-extension t5x-dark-1.0.0.vsix
 ### Method 3 — Dev Mode
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_GITHUB_USERNAME/t5x-dark-extension.git
+git clone https://github.com/Ulix3121/t5x-dark-extension.git
 cd t5x-extension
 
 # Open in your editor
