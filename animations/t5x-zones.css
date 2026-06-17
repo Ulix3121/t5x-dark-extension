@@ -1,0 +1,666 @@
+/* ============================================================
+   T5X DARK — Zone Identity System · Level 3 · Immersive
+   ============================================================
+   5 zonas · 5 colores únicos · sin repetición entre zonas
+
+   ZONA 1 — Explorador       → Cyan eléctrico  #00e5ff
+   ZONA 2 — Editor código    → Azul eléctrico  #2979ff
+   ZONA 3 — OpenRouter AI    → Púrpura neón    #d400ff
+   ZONA 4 — Terminal         → Verde plasma    #00ff9d
+   ZONA 5 — Output/Debug     → Ámbar neón      #ffb300
+   ============================================================ */
+
+/* ── Zone tokens ─────────────────────────────────────────── */
+:root {
+  --z1-cyan:    #00e5ff;   /* Explorer      */
+  --z2-blue:    #2979ff;   /* Editor        */
+  --z3-purple:  #d400ff;   /* AI / Agent    */
+  --z4-green:   #00ff9d;   /* Terminal      */
+  --z5-amber:   #ffb300;   /* Output/Debug  */
+
+  --z1-bg:  #090e10;       /* Explorer bg   */
+  --z2-bg:  #0c0f18;       /* Editor bg     */
+  --z3-bg:  #0e0910;       /* AI bg         */
+  --z4-bg:  #090f0c;       /* Terminal bg   */
+  --z5-bg:  #100e07;       /* Output bg     */
+
+  --zone-border-w:   2px;
+  --zone-glow-soft:  8px;
+  --zone-glow-mid:   16px;
+  --zone-glow-hard:  28px;
+  --zone-header-h:   3px;
+}
+
+/* ============================================================
+   ZONA 1 — EXPLORADOR DE ARCHIVOS
+   Color: Cyan eléctrico #00e5ff
+   ============================================================ */
+
+/* Sidebar container */
+.sidebar,
+.part.sidebar,
+[id="workbench.parts.sidebar"] {
+  background: var(--z1-bg) !important;
+  border-right: var(--zone-border-w) solid var(--z1-cyan) !important;
+  box-shadow:
+    inset -1px 0 var(--zone-glow-soft) rgba(0,229,255,0.08),
+    var(--zone-glow-mid) 0 var(--zone-glow-hard) -8px rgba(0,229,255,0.12) !important;
+  position: relative;
+}
+
+/* Top header bar of explorer */
+.sidebar .composite.title,
+.sidebar .pane-header,
+.sidebar .title {
+  background: linear-gradient(180deg,
+    rgba(0,229,255,0.10) 0%,
+    rgba(0,229,255,0.03) 100%) !important;
+  border-bottom: 1px solid rgba(0,229,255,0.25) !important;
+  color: var(--z1-cyan) !important;
+}
+
+/* Section headers inside explorer */
+.sidebar .pane-header .title,
+.sidebar .composite.title .title-label h2,
+.sidebar .title-label {
+  color: var(--z1-cyan) !important;
+  text-shadow: 0 0 8px rgba(0,229,255,0.5) !important;
+  letter-spacing: 1.5px;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+/* File tree items */
+.sidebar [role="treeitem"]:hover {
+  background: rgba(0,229,255,0.07) !important;
+  border-left: 2px solid rgba(0,229,255,0.5) !important;
+}
+
+.sidebar [role="treeitem"][aria-selected="true"],
+.sidebar [role="treeitem"].selected {
+  background: rgba(0,229,255,0.12) !important;
+  border-left: 2px solid var(--z1-cyan) !important;
+  box-shadow: inset 0 0 12px -4px rgba(0,229,255,0.2) !important;
+}
+
+/* Scrollbar zona 1 */
+.sidebar ::-webkit-scrollbar-thumb {
+  background: rgba(0,229,255,0.2) !important;
+  box-shadow: 0 0 6px rgba(0,229,255,0.3) !important;
+}
+.sidebar ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,229,255,0.45) !important;
+  box-shadow: 0 0 10px var(--z1-cyan) !important;
+}
+
+/* Activity bar (izquierda) — zona 1 */
+.activitybar,
+.part.activitybar,
+[id="workbench.parts.activitybar"] {
+  background: #07090d !important;
+  border-right: 1px solid rgba(0,229,255,0.15) !important;
+}
+
+.activitybar .action-item.checked .codicon,
+.activitybar .action-item[aria-checked="true"] .codicon {
+  color: var(--z1-cyan) !important;
+  filter: drop-shadow(0 0 6px var(--z1-cyan)) !important;
+}
+
+/* Glowing top accent line */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--zone-header-h);
+  background: linear-gradient(90deg,
+    transparent, var(--z1-cyan), transparent);
+  box-shadow: 0 0 12px var(--z1-cyan);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ============================================================
+   ZONA 2 — EDITOR DE CÓDIGO
+   Color: Azul eléctrico #2979ff
+   ============================================================ */
+
+/* Editor group wrapper */
+.editor-group-container,
+.part.editor,
+[id="workbench.parts.editor"] {
+  background: var(--z2-bg) !important;
+}
+
+/* Tab bar */
+.tabs-container,
+.editor-group-container .tabs-container {
+  background: #0a0d1a !important;
+  border-bottom: 1px solid rgba(41,121,255,0.2) !important;
+}
+
+/* Active tab */
+.tab.active,
+.tab[aria-selected="true"] {
+  background: var(--z2-bg) !important;
+  border-top: 2px solid var(--z2-blue) !important;
+  border-bottom: none !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 0 12px -4px rgba(41,121,255,0.4),
+    inset 0 1px 0 rgba(41,121,255,0.3) !important;
+}
+
+/* Inactive tabs */
+.tab:not(.active) {
+  background: #090c16 !important;
+  color: #4a5080 !important;
+  border-top: 2px solid transparent !important;
+}
+
+.tab:not(.active):hover {
+  background: rgba(41,121,255,0.06) !important;
+  border-top-color: rgba(41,121,255,0.4) !important;
+  color: #8892b0 !important;
+}
+
+/* Editor cursor — azul */
+.monaco-editor .cursor {
+  background: var(--z2-blue) !important;
+  border-color: var(--z2-blue) !important;
+  box-shadow: 0 0 8px var(--z2-blue), 0 0 2px var(--z2-blue) !important;
+}
+
+/* Line highlight */
+.monaco-editor .current-line,
+.monaco-editor .view-overlays .current-line {
+  background: rgba(41,121,255,0.06) !important;
+  border: 1px solid rgba(41,121,255,0.15) !important;
+}
+
+/* Selection */
+.monaco-editor .selected-text,
+.monaco-editor .selectionHighlight {
+  background: rgba(41,121,255,0.18) !important;
+}
+
+/* Active indent guide */
+.monaco-editor .lines-content .core-guide-indent.active {
+  border-color: rgba(41,121,255,0.5) !important;
+  box-shadow: 0 0 4px rgba(41,121,255,0.3) !important;
+}
+
+/* Bracket match */
+.monaco-editor .bracket-match {
+  background: rgba(41,121,255,0.15) !important;
+  border: 1px solid rgba(41,121,255,0.6) !important;
+  box-shadow: 0 0 8px rgba(41,121,255,0.3) !important;
+}
+
+/* Scrollbar zona 2 */
+.monaco-editor ::-webkit-scrollbar-thumb,
+.editor-scrollable ::-webkit-scrollbar-thumb {
+  background: rgba(41,121,255,0.2) !important;
+}
+.monaco-editor ::-webkit-scrollbar-thumb:hover {
+  background: rgba(41,121,255,0.45) !important;
+  box-shadow: 0 0 8px var(--z2-blue) !important;
+}
+
+/* Editor glow border top */
+.editor-group-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--zone-header-h);
+  background: linear-gradient(90deg,
+    transparent, var(--z2-blue), transparent);
+  box-shadow: 0 0 12px var(--z2-blue);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Split editor — active group brighter */
+.editor-group-container.active::before {
+  opacity: 1;
+  box-shadow: 0 0 20px var(--z2-blue);
+}
+.editor-group-container:not(.active)::before {
+  opacity: 0.3;
+}
+
+/* Minimap zona 2 */
+.minimap {
+  border-left: 1px solid rgba(41,121,255,0.15) !important;
+}
+
+/* ============================================================
+   ZONA 3 — OPENROUTER AI AGENT
+   Color: Púrpura neón #d400ff
+   ============================================================ */
+
+/* Panel lateral derecho (secondary sidebar) */
+.auxiliarybar,
+.part.auxiliarybar,
+[id="workbench.parts.auxiliarybar"],
+.secondary-sidebar {
+  background: var(--z3-bg) !important;
+  border-left: var(--zone-border-w) solid var(--z3-purple) !important;
+  box-shadow:
+    inset 1px 0 var(--zone-glow-soft) rgba(212,0,255,0.08),
+    calc(-1 * var(--zone-glow-mid)) 0 var(--zone-glow-hard) -8px rgba(212,0,255,0.15) !important;
+  position: relative;
+}
+
+/* Webview panels (Cline, OpenRouter, Copilot Chat) */
+.webview-editor .webview,
+.webview,
+iframe.webview {
+  background: var(--z3-bg) !important;
+}
+
+/* Panel header AI */
+.auxiliarybar .composite.title,
+.auxiliarybar .pane-header,
+.auxiliarybar .title,
+.panel-header[data-panel-id*="openrouter"],
+.panel-header[data-panel-id*="cline"],
+.panel-header[data-panel-id*="agent"] {
+  background: linear-gradient(180deg,
+    rgba(212,0,255,0.12) 0%,
+    rgba(212,0,255,0.03) 100%) !important;
+  border-bottom: 1px solid rgba(212,0,255,0.3) !important;
+}
+
+.auxiliarybar .title-label,
+.auxiliarybar .composite.title .title-label h2 {
+  color: var(--z3-purple) !important;
+  text-shadow: 0 0 10px rgba(212,0,255,0.6) !important;
+  letter-spacing: 1.5px;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+/* Scrollbar zona 3 */
+.auxiliarybar ::-webkit-scrollbar-thumb {
+  background: rgba(212,0,255,0.2) !important;
+  box-shadow: 0 0 6px rgba(212,0,255,0.3) !important;
+}
+.auxiliarybar ::-webkit-scrollbar-thumb:hover {
+  background: rgba(212,0,255,0.45) !important;
+  box-shadow: 0 0 10px var(--z3-purple) !important;
+}
+
+/* Glowing top accent line */
+.auxiliarybar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--zone-header-h);
+  background: linear-gradient(90deg,
+    transparent, var(--z3-purple), transparent);
+  box-shadow: 0 0 14px var(--z3-purple);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Glowing left border pulse */
+.auxiliarybar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: var(--zone-border-w);
+  background: var(--z3-purple);
+  box-shadow: 0 0 var(--zone-glow-mid) var(--z3-purple);
+  animation: z3-border-pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes z3-border-pulse {
+  0%,100% { opacity: 0.7; box-shadow: 0 0 8px var(--z3-purple); }
+  50%      { opacity: 1;   box-shadow: 0 0 20px var(--z3-purple), 0 0 40px rgba(212,0,255,0.3); }
+}
+
+/* Chat input area inside AI panel */
+.auxiliarybar input,
+.auxiliarybar textarea,
+.auxiliarybar .chat-input {
+  background: rgba(212,0,255,0.05) !important;
+  border: 1px solid rgba(212,0,255,0.25) !important;
+  color: #e0c8ff !important;
+}
+.auxiliarybar input:focus,
+.auxiliarybar textarea:focus {
+  border-color: var(--z3-purple) !important;
+  box-shadow: 0 0 0 2px rgba(212,0,255,0.2),
+              0 0 12px rgba(212,0,255,0.15) !important;
+}
+
+/* ============================================================
+   ZONA 4 — TERMINAL
+   Color: Verde plasma #00ff9d
+   ============================================================ */
+
+/* Panel inferior */
+.panel,
+.part.panel,
+[id="workbench.parts.panel"] {
+  background: var(--z4-bg) !important;
+  border-top: var(--zone-border-w) solid var(--z4-green) !important;
+  box-shadow:
+    0 calc(-1 * var(--zone-glow-soft)) var(--zone-glow-mid) -4px rgba(0,255,157,0.12),
+    inset 0 1px var(--zone-glow-soft) rgba(0,255,157,0.06) !important;
+  position: relative;
+}
+
+/* Panel tab bar */
+.panel .panel-switcher-container,
+.panel .title.tabs-and-actions-container {
+  background: #070f0b !important;
+  border-bottom: 1px solid rgba(0,255,157,0.15) !important;
+}
+
+/* Active panel tab */
+.panel .tab.active,
+.panel .action-item.checked {
+  color: var(--z4-green) !important;
+  border-bottom: 2px solid var(--z4-green) !important;
+  text-shadow: 0 0 8px rgba(0,255,157,0.5) !important;
+}
+
+/* Terminal background */
+.terminal-wrapper,
+.xterm,
+.xterm-viewport,
+.xterm-screen {
+  background: var(--z4-bg) !important;
+}
+
+/* Terminal text colors */
+.xterm .xterm-rows {
+  color: #b0ffd8 !important;
+}
+
+/* Terminal cursor */
+.xterm .xterm-cursor-layer .xterm-cursor {
+  background: var(--z4-green) !important;
+  box-shadow: 0 0 8px var(--z4-green) !important;
+}
+
+/* Terminal selection */
+.xterm .xterm-selection div {
+  background: rgba(0,255,157,0.2) !important;
+}
+
+/* Scrollbar zona 4 */
+.panel ::-webkit-scrollbar-thumb,
+.xterm ::-webkit-scrollbar-thumb {
+  background: rgba(0,255,157,0.2) !important;
+}
+.panel ::-webkit-scrollbar-thumb:hover,
+.xterm ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,255,157,0.45) !important;
+  box-shadow: 0 0 8px var(--z4-green) !important;
+}
+
+/* Glowing top border */
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--zone-border-w);
+  background: linear-gradient(90deg,
+    transparent, var(--z4-green), transparent);
+  box-shadow: 0 0 14px var(--z4-green);
+  z-index: 100;
+  pointer-events: none;
+  animation: z4-scan 5s ease-in-out infinite;
+}
+
+@keyframes z4-scan {
+  0%,100% { opacity: 0.6; }
+  50%      { opacity: 1; box-shadow: 0 0 24px var(--z4-green), 0 0 48px rgba(0,255,157,0.2); }
+}
+
+/* Terminal title */
+.panel .title-label,
+.panel .composite.title .title-label h2 {
+  color: var(--z4-green) !important;
+  text-shadow: 0 0 8px rgba(0,255,157,0.5) !important;
+  letter-spacing: 1.5px;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+/* ============================================================
+   ZONA 5 — OUTPUT / DEBUG / PROBLEMS
+   Color: Ámbar neón #ffb300
+   ============================================================ */
+
+/* Output panel tab — diferenciado dentro del panel inferior */
+.panel .tab[data-resource-name*="output"],
+.panel .tab[aria-label*="Output"],
+.panel .tab[aria-label*="Problems"],
+.panel .tab[aria-label*="Debug"],
+.panel .tab[aria-label*="Ports"] {
+  border-bottom: 2px solid var(--z5-amber) !important;
+  color: var(--z5-amber) !important;
+}
+
+/* Debug toolbar */
+.debug-toolbar,
+.debug-toolbar-container {
+  background: #100e07 !important;
+  border: 1px solid rgba(255,179,0,0.25) !important;
+  border-radius: 8px !important;
+  box-shadow:
+    0 4px 20px -4px rgba(255,179,0,0.2),
+    0 0 0 1px rgba(255,179,0,0.1) !important;
+}
+
+/* Debug icons */
+.debug-toolbar .codicon {
+  color: var(--z5-amber) !important;
+}
+.debug-toolbar .action-item:hover .codicon {
+  filter: drop-shadow(0 0 6px var(--z5-amber)) !important;
+}
+
+/* Problems panel */
+.markers-panel,
+.output-panel {
+  background: #100e07 !important;
+}
+
+/* Problem items */
+.markers-panel .marker-entry:hover {
+  background: rgba(255,179,0,0.06) !important;
+  border-left: 2px solid rgba(255,179,0,0.5) !important;
+}
+
+/* Breakpoints */
+.debug-breakpoint,
+.codicon-debug-breakpoint {
+  color: var(--z5-amber) !important;
+  filter: drop-shadow(0 0 4px var(--z5-amber)) !important;
+}
+
+/* Debug console */
+.repl,
+.debug-repl {
+  background: #100e07 !important;
+  border-top: 1px solid rgba(255,179,0,0.2) !important;
+}
+
+/* ============================================================
+   STATUS BAR — identidad por modo activo
+   ============================================================ */
+
+/* Default */
+.statusbar,
+[id="workbench.parts.statusbar"] {
+  background: #07080f !important;
+  border-top: 1px solid rgba(0,229,255,0.15) !important;
+}
+
+/* Debug mode → amber */
+.statusbar.debugging {
+  background: rgba(255,179,0,0.08) !important;
+  border-top-color: var(--z5-amber) !important;
+  box-shadow: 0 -4px 16px -4px rgba(255,179,0,0.2) !important;
+}
+
+/* Remote / AI mode → purple */
+.statusbar .remote-name,
+.statusbar [aria-label*="OpenRouter"],
+.statusbar [aria-label*="Cline"] {
+  color: var(--z3-purple) !important;
+  text-shadow: 0 0 8px rgba(212,0,255,0.5) !important;
+}
+
+/* ============================================================
+   TITLE BAR — zona neutral con gradiente sutil
+   ============================================================ */
+
+.titlebar,
+[id="workbench.parts.titlebar"] {
+  background: #07080f !important;
+  border-bottom: 1px solid rgba(41,121,255,0.12) !important;
+}
+
+/* ============================================================
+   ZONE LABELS — badges flotantes de identificación
+   Aparecen en la esquina de cada zona como referencia visual
+   ============================================================ */
+
+/* Explorer badge */
+.sidebar .composite.title::after {
+  content: '◈ EXPLORER';
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--z1-cyan);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* AI badge */
+.auxiliarybar .composite.title::after {
+  content: '◈ AI AGENT';
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--z3-purple);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Terminal badge */
+.panel .composite.title::after,
+.panel .title.tabs-and-actions-container::after {
+  content: '◈ TERMINAL';
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--z4-green);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ============================================================
+   SPLIT EDITOR — zona 2 activa vs inactiva
+   ============================================================ */
+
+.editor-group-container:not(.active) {
+  opacity: 0.88;
+}
+
+.editor-group-container:not(.active) .tabs-container {
+  background: #080b14 !important;
+}
+
+.editor-group-container.active {
+  box-shadow: inset 0 0 30px -15px rgba(41,121,255,0.08) !important;
+}
+
+/* ============================================================
+   HOVER TOOLTIPS — color por zona
+   ============================================================ */
+
+.monaco-hover {
+  background: #0c0f18 !important;
+  border: 1px solid rgba(41,121,255,0.3) !important;
+  box-shadow: 0 8px 32px -8px rgba(41,121,255,0.2) !important;
+}
+
+/* ============================================================
+   SUGGEST WIDGET — zona 2 (editor)
+   ============================================================ */
+
+.suggest-widget {
+  background: #0c0f18 !important;
+  border: 1px solid rgba(41,121,255,0.3) !important;
+  box-shadow:
+    0 8px 32px -8px rgba(41,121,255,0.25),
+    0 0 0 1px rgba(41,121,255,0.1) !important;
+}
+
+.suggest-widget .monaco-list-row.focused {
+  background: rgba(41,121,255,0.12) !important;
+  border-left: 2px solid var(--z2-blue) !important;
+}
+
+/* ============================================================
+   NOTIFICATIONS — zona 3 (AI-like, info viene del agente)
+   ============================================================ */
+
+.notifications-toasts .notification-toast {
+  background: #0e0910 !important;
+  border: 1px solid rgba(212,0,255,0.25) !important;
+  box-shadow:
+    0 8px 32px -8px rgba(212,0,255,0.2),
+    0 0 0 1px rgba(212,0,255,0.08) !important;
+}
+
+/* ============================================================
+   CONTEXT MENU — neutral dark
+   ============================================================ */
+
+.context-view .monaco-menu {
+  background: #0b0d16 !important;
+  border: 1px solid rgba(41,121,255,0.2) !important;
+  box-shadow:
+    0 12px 40px -8px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(41,121,255,0.08) !important;
+}
+
+/* ============================================================
+   PEEK VIEW — zona 2
+   ============================================================ */
+
+.peekview-widget {
+  border: 1px solid rgba(41,121,255,0.3) !important;
+  box-shadow: 0 4px 20px -4px rgba(41,121,255,0.2) !important;
+}
+
+.peekview-widget .head {
+  background: rgba(41,121,255,0.08) !important;
+  border-bottom: 1px solid rgba(41,121,255,0.2) !important;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .auxiliarybar::after,
+  .panel::before {
+    animation: none !important;
+  }
+}

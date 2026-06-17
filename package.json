@@ -32,6 +32,7 @@
     "color": "#0f1117",
     "theme": "dark"
   },
+  "icon": "images/logo.svg",
   "repository": {
     "type": "git",
     "url": "https://github.com/t5x/t5x-dark-vscode"
@@ -97,6 +98,31 @@
             "Balanced effects (recommended)",
             "Full neon intensity"
           ]
+        },
+        "t5xDark.zoneSystem": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable T5X Zone Identity System — unique color per panel (Explorer=Cyan, Editor=Blue, AI=Purple, Terminal=Green, Output=Amber)."
+        },
+        "t5xDark.zoneParticles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable per-zone ambient particles."
+        },
+        "t5xDark.zoneScanLines": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable per-zone scan line effects."
+        },
+        "t5xDark.zoneBadges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show floating zone name badges (◈ EXPLORER, ◈ AI AGENT, etc.)."
+        },
+        "t5xDark.zoneFocusIndicator": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show active zone indicator in bottom-right corner on click."
         }
       }
     },
@@ -119,6 +145,16 @@
       {
         "command": "t5xDark.applyAll",
         "title": "T5X: Apply Full Theme (Theme + Icons)",
+        "category": "T5X Dark"
+      },
+      {
+        "command": "t5xDark.toggleZones",
+        "title": "T5X: Toggle Zone Identity System",
+        "category": "T5X Dark"
+      },
+      {
+        "command": "t5xDark.showZoneMap",
+        "title": "T5X: Show Zone Color Map",
         "category": "T5X Dark"
       }
     ],

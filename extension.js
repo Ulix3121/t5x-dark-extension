@@ -72,6 +72,150 @@ async function toggleParticles() {
   notify(`Particles ${!current ? 'enabled 🌟' : 'disabled'}`);
 }
 
+/* ── Toggle zone system ──────────────────────────────────── */
+async function toggleZones() {
+  const current = cfg('zoneSystem');
+  await setCfg('zoneSystem', !current);
+  notify(`Zone Identity System ${!current ? 'enabled ◈' : 'disabled'}`);
+}
+
+/* ── Show zone color map ─────────────────────────────────── */
+async function showZoneMap(context) {
+  const panel = vscode.window.createWebviewPanel(
+    't5xZoneMap',
+    '◈ T5X Zone Color Map',
+    vscode.ViewColumn.Beside,
+    { enableScripts: false }
+  );
+
+  panel.webview.html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #0f1117;
+  color: #c8d3f5;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  padding: 32px;
+  min-height: 100vh;
+}
+h1 {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #4a5080;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+}
+.zone {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid;
+  position: relative;
+  overflow: hidden;
+  transition: transform 200ms ease;
+}
+.zone:hover { transform: translateX(4px); }
+.zone::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+.z1 { background: rgba(0,229,255,0.05);   border-color: rgba(0,229,255,0.2);   }
+.z1::before { background: #00e5ff; box-shadow: 0 0 8px #00e5ff; }
+.z2 { background: rgba(41,121,255,0.05);  border-color: rgba(41,121,255,0.2);  }
+.z2::before { background: #2979ff; box-shadow: 0 0 8px #2979ff; }
+.z3 { background: rgba(212,0,255,0.05);   border-color: rgba(212,0,255,0.2);   }
+.z3::before { background: #d400ff; box-shadow: 0 0 8px #d400ff; }
+.z4 { background: rgba(0,255,157,0.05);   border-color: rgba(0,255,157,0.2);   }
+.z4::before { background: #00ff9d; box-shadow: 0 0 8px #00ff9d; }
+.z5 { background: rgba(255,179,0,0.05);   border-color: rgba(255,179,0,0.2);   }
+.z5::before { background: #ffb300; box-shadow: 0 0 8px #ffb300; }
+.dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.info { flex: 1; }
+.name { font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 4px; }
+.desc { font-size: 10px; color: #4a5080; letter-spacing: 1px; }
+.hex  { font-size: 10px; opacity: 0.5; font-family: monospace; }
+.badge {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid;
+  opacity: 0.6;
+}
+</style>
+</head>
+<body>
+<h1>◈ T5X Dark — Zone Identity Map</h1>
+
+<div class="zone z1">
+  <div class="dot" style="background:#00e5ff;box-shadow:0 0 8px #00e5ff"></div>
+  <div class="info">
+    <div class="name" style="color:#00e5ff">ZONE 1 — EXPLORER</div>
+    <div class="desc">File tree · Activity bar · Source control</div>
+  </div>
+  <div class="hex">#00e5ff</div>
+  <div class="badge" style="color:#00e5ff;border-color:#00e5ff44">CYAN</div>
+</div>
+
+<div class="zone z2">
+  <div class="dot" style="background:#2979ff;box-shadow:0 0 8px #2979ff"></div>
+  <div class="info">
+    <div class="name" style="color:#2979ff">ZONE 2 — EDITOR</div>
+    <div class="desc">Code editor · Tabs · Cursor · Suggestions</div>
+  </div>
+  <div class="hex">#2979ff</div>
+  <div class="badge" style="color:#2979ff;border-color:#2979ff44">BLUE</div>
+</div>
+
+<div class="zone z3">
+  <div class="dot" style="background:#d400ff;box-shadow:0 0 8px #d400ff"></div>
+  <div class="info">
+    <div class="name" style="color:#d400ff">ZONE 3 — AI AGENT</div>
+    <div class="desc">OpenRouter · Cline · Copilot Chat · Auxiliary bar</div>
+  </div>
+  <div class="hex">#d400ff</div>
+  <div class="badge" style="color:#d400ff;border-color:#d400ff44">PURPLE</div>
+</div>
+
+<div class="zone z4">
+  <div class="dot" style="background:#00ff9d;box-shadow:0 0 8px #00ff9d"></div>
+  <div class="info">
+    <div class="name" style="color:#00ff9d">ZONE 4 — TERMINAL</div>
+    <div class="desc">Integrated terminal · Shell · REPL</div>
+  </div>
+  <div class="hex">#00ff9d</div>
+  <div class="badge" style="color:#00ff9d;border-color:#00ff9d44">GREEN</div>
+</div>
+
+<div class="zone z5">
+  <div class="dot" style="background:#ffb300;box-shadow:0 0 8px #ffb300"></div>
+  <div class="info">
+    <div class="name" style="color:#ffb300">ZONE 5 — OUTPUT / DEBUG</div>
+    <div class="desc">Problems · Output · Debug console · Ports</div>
+  </div>
+  <div class="hex">#ffb300</div>
+  <div class="badge" style="color:#ffb300;border-color:#ffb30044">AMBER</div>
+</div>
+
+</body>
+</html>`;
+
+  context.subscriptions.push(panel);
+}
+
 /* ── Set intensity ───────────────────────────────────────── */
 async function setIntensity() {
   const choice = await vscode.window.showQuickPick(
@@ -131,6 +275,16 @@ function getAnimationJS(extPath) {
   }
 }
 
+function getZonesCSS(extPath) {
+  const p = path.join(extPath, 'animations', 't5x-zones.css');
+  try { return fs.readFileSync(p, 'utf8'); } catch { return ''; }
+}
+
+function getZonesJS(extPath) {
+  const p = path.join(extPath, 'animations', 't5x-zones.js');
+  try { return fs.readFileSync(p, 'utf8'); } catch { return ''; }
+}
+
 /* ── Webview panel (animation preview) ──────────────────── */
 async function showAnimationPreview(ctx) {
   const panel = vscode.window.createWebviewPanel(
@@ -140,8 +294,10 @@ async function showAnimationPreview(ctx) {
     { enableScripts: true, retainContextWhenHidden: true }
   );
 
-  const css = getAnimationCSS(ctx.extensionPath);
-  const js  = getAnimationJS(ctx.extensionPath);
+  const css      = getAnimationCSS(ctx.extensionPath);
+  const js       = getAnimationJS(ctx.extensionPath);
+  const zonesCss = getZonesCSS(ctx.extensionPath);
+  const zonesJs  = getZonesJS(ctx.extensionPath);
 
   panel.webview.html = `<!DOCTYPE html>
 <html lang="en">
@@ -290,6 +446,9 @@ body {
 }
 
 ${css}
+
+/* ── Zone Identity System ── */
+${zonesCss}
 </style>
 </head>
 <body>
@@ -325,6 +484,9 @@ ${css}
 
 <script>
 ${js}
+
+/* ── Zone Identity System ── */
+${zonesJs}
 </script>
 </body>
 </html>`;
@@ -343,7 +505,9 @@ function activate(context) {
     vscode.commands.registerCommand('t5xDark.toggleParticles',  toggleParticles),
     vscode.commands.registerCommand('t5xDark.setIntensity',     setIntensity),
     vscode.commands.registerCommand('t5xDark.applyAll',         applyFullTheme),
-    vscode.commands.registerCommand('t5xDark.preview', () => showAnimationPreview(context)),
+    vscode.commands.registerCommand('t5xDark.preview',   () => showAnimationPreview(context)),
+    vscode.commands.registerCommand('t5xDark.toggleZones',      toggleZones),
+    vscode.commands.registerCommand('t5xDark.showZoneMap', () => showZoneMap(context)),
   );
 
   // Config change listener

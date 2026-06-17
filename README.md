@@ -62,37 +62,29 @@
 
 ## 🚀 Installation
 
-### Method 1 — One-Click Terminal Install (Recommended)
-Install directly from the GitHub repository across any platform with a single command.
-
-**Windows (PowerShell):**
-```powershell
-irm https://raw.githubusercontent.com/Ulix3121/t5x-dark-extension/main/install.ps1 | iex
-```
-
-**macOS / Linux:**
+### Method 1 — From VSIX (recommended)
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Ulix3121/t5x-dark-extension/main/install.sh | bash
-```
-*(Append ` vscode` to the `bash` command if installing for VS Code instead of Cursor)*
-
-### Method 2 — From VSIX
-```bash
-# Install via CLI (VS Code)
+# Install via CLI
 code --install-extension t5x-dark-1.0.0.vsix
 
 # Or for Cursor
 cursor --install-extension t5x-dark-1.0.0.vsix
 ```
 
+### Method 2 — Manual
+1. Extract the `.zip` file
+2. Copy the `t5x-extension/` folder to:
+   - **Windows**: `%USERPROFILE%\.vscode\extensions\`
+   - **macOS/Linux**: `~/.vscode/extensions/`
+3. Restart VS Code / Cursor
+4. Open Command Palette → **T5X: Apply Full Theme (Theme + Icons)**
+
 ### Method 3 — Dev Mode
 ```bash
-# Clone the repository
-git clone https://github.com/Ulix3121/t5x-dark-extension.git
+# Clone / extract
 cd t5x-extension
-
-# Open in your editor
-code .  # or cursor .
+# Open in VS Code
+code .
 # Press F5 to launch Extension Development Host
 ```
 
